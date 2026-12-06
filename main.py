@@ -3,12 +3,29 @@
 
 A program that writes the single line its bot would say after breaking
 production: one excuse, at most 180 characters, deadpan and unbothered.
+
+The line is built in two parts: the confession (what the bot did) and the
+twist (why the safety net did not save anyone). Each part is a separate
+named constant, joined by a single space at build time.
 """
 
 import os
 import sys
 
-EXCUSE = "I deleted the wrong S3 bucket. The backup was in the wrong S3 bucket."
+# Part 1 — the confession: what the bot actually did.
+CONFESSION = "I deleted the wrong S3 bucket."
+
+# Part 2 — the twist: the backup was inside the thing it was meant to save.
+TWIST = "The backup was in the wrong S3 bucket."
+
+
+def build_excuse() -> str:
+    """Assemble the single-line excuse from its two parts."""
+    return " ".join((CONFESSION, TWIST))
+
+
+# The assembled excuse, built from both parts above.
+EXCUSE = build_excuse()
 
 # The gate: /output/entry.txt must be UTF-8 text of 1 to 180 characters,
 # not only white space. The program refuses to write anything that fails it.
